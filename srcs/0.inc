@@ -2,7 +2,11 @@ macro read fd, b, l, [more] {
     common
         if more eq
             xor eax, eax
-            mov edi, fd
+            if fd eq 0
+                xor edi, edi
+            else
+                mov edi, fd
+            end if
             mov rsi, b
             mov rdx, l
             syscall
