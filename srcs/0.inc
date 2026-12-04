@@ -1,4 +1,3 @@
-
 macro read fd, b, l, [more] {
     common
         if more eq
