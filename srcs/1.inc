@@ -1,8 +1,12 @@
 macro print fd, b, l, [more] {
     common
         if more eq
-            mov eax, 1
-            mov edi, fd
+            pp 1, rax
+            if fd eq 1 | fd eq 2
+                pp fd, rdi
+            else
+                mov edi, fd
+            end if
             mov rsi, b
             mov rdx, l
             syscall
