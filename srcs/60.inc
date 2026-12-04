@@ -1,5 +1,6 @@
 macro exit code {
-    mov eax, 60
+    push 60
+    pop rax
     if code eq | code eq 0
         xor edi, edi
     else
