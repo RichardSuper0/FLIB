@@ -28,7 +28,9 @@ The syscall macros in **FLIB** are designed to be as lightweight and fast as pos
 format ELF64 executable 3
 entry _start
 
-include 'srcs/std.inc'
+include 'std.inc' ;If you write in the root
+;main with him or it is in the INCLUDE folder
+;of fasm 1 
 
 segment readable executable
 
