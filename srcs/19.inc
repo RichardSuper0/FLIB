@@ -1,23 +1,28 @@
-macro readv fd, [a] {
+macro readv fd, [m, l] {
     common
-        local ..n, ..h, ..i
+        local ..n
         ..n = 0
-    forward
+    reverse
         ..n = ..n + 1
+        push l
+        push m
     common
-        ..h = ..n / 2
-        ..i = 0
-    forward
-        if ..i < ..h
-            mov qword [rsp - (..h - ..i)*16], a
+        mov rsi, rsp
+        if fd eq 0
+            xor edi, edi
+        else if fd eqtype 0 & fd >= -128 & fd <= 127
+            pp fd, rdi
+        else if fd in <rregs>
+            mov rdi, fd
         else
-            mov qword [rsp - (..h - (..i - ..h))*16 + 8], a
+            mov edi, fd
         end if
-        ..i = ..i + 1
-    common
-        lea rsi, [rsp - ..h*16]
-        mov eax, 19
-        mov edi, fd
-        mov edx, ..h
+        if ..n <= 127
+            pp ..n, rdx
+        else
+            mov edx, ..n
+        end if
+        pp 19, rax
         syscall
 }
+
