@@ -2,7 +2,7 @@ macro read fd, b, l, [more] {
     common
         if more eq
             if fd eq 0
-                xor edi, edi
+                xors edi
             else if fd eqtype 0 & fd >= -128 & fd <= 127
                 pp fd, rdi
             else if fd in <rregs>
@@ -16,7 +16,7 @@ macro read fd, b, l, [more] {
                 mov esi, b
             end if
             if l eq 0
-                xor edx, edx
+                xors edx
             else if l eqtype 0 & l >= -128 & l <= 127
                 pp l, rdx
             else if l in <rregs>
@@ -24,10 +24,9 @@ macro read fd, b, l, [more] {
             else
                 mov edx, l
             end if
-            xor eax, eax
+            xors eax
             syscall
         else
             readv fd, b, l, more
         end if
 }
-
