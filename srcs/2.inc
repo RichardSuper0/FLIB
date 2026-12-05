@@ -5,7 +5,7 @@ macro open file, flags, mode {
         mov edi, file
     end if
     if flags eq | flags eq 0
-        xor esi, esi
+        xors esi
     else if flags eqtype 0 & flags >= -128 & flags <= 127
         pp flags, rsi
     else if flags in <rregs>
@@ -14,7 +14,7 @@ macro open file, flags, mode {
         mov esi, flags
     end if
     if mode eq | mode eq 0
-        xor edx, edx
+        xors edx
     else if mode eqtype 0 & mode >= -128 & mode <= 127
         pp mode, rdx
     else if mode in <rregs>
