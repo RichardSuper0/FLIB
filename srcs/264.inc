@@ -1,0 +1,44 @@
+macro renameat olddfd, oldname, newdfd, newname {
+    if olddfd eq rdi
+    else if olddfd eq | olddfd eq 0
+        xors edi
+    else if olddfd in <rregs>
+        mov rdi, olddfd
+    else if olddfd eqtype 0 & olddfd >= -128 & olddfd <= 127
+        pp olddfd, rdi
+    else if olddfd eqtype 0 & (olddfd < 0 | olddfd > 0FFFFFFFFh)
+        mov rdi, olddfd
+    else
+        mov edi, olddfd
+    end if
+    if oldname eq rsi
+    else if oldname eq | oldname eq 0
+        xors esi
+    else if oldname in <rregs>
+        mov rsi, oldname
+    else
+        mov esi, oldname
+    end if
+    if newdfd eq rdx
+    else if newdfd eq | newdfd eq 0
+        xors edx
+    else if newdfd in <rregs>
+        mov rdx, newdfd
+    else if newdfd eqtype 0 & newdfd >= -128 & newdfd <= 127
+        pp newdfd, rdx
+    else if newdfd eqtype 0 & (newdfd < 0 | newdfd > 0FFFFFFFFh)
+        mov rdx, newdfd
+    else
+        mov edx, newdfd
+    end if
+    if newname eq r10
+    else if newname eq | newname eq 0
+        xors r10d
+    else if newname in <rregs>
+        mov r10, newname
+    else
+        mov r10d, newname
+    end if
+    mov eax, 264
+    syscall
+}

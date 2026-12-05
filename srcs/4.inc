@@ -1,10 +1,16 @@
 macro stat file, buf {
-    if file in <rregs>
+    if file eq rdi
+    else if file eq | file eq 0
+        xors edi
+    else if file in <rregs>
         mov rdi, file
     else
         mov edi, file
     end if
-    if buf in <rregs>
+    if buf eq rsi
+    else if buf eq | buf eq 0
+        xors esi
+    else if buf in <rregs>
         mov rsi, buf
     else
         mov esi, buf

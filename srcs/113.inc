@@ -1,0 +1,28 @@
+macro setreuid ruid, euid {
+    if ruid eq rdi
+    else if ruid eq | ruid eq 0
+        xors edi
+    else if ruid in <rregs>
+        mov rdi, ruid
+    else if ruid eqtype 0 & ruid >= -128 & ruid <= 127
+        pp ruid, rdi
+    else if ruid eqtype 0 & (ruid < 0 | ruid > 0FFFFFFFFh)
+        mov rdi, ruid
+    else
+        mov edi, ruid
+    end if
+    if euid eq rsi
+    else if euid eq | euid eq 0
+        xors esi
+    else if euid in <rregs>
+        mov rsi, euid
+    else if euid eqtype 0 & euid >= -128 & euid <= 127
+        pp euid, rsi
+    else if euid eqtype 0 & (euid < 0 | euid > 0FFFFFFFFh)
+        mov rsi, euid
+    else
+        mov esi, euid
+    end if
+    pp 113, rax
+    syscall
+}
