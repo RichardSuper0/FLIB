@@ -1,23 +1,51 @@
 define rregs rax,rbx,rcx,rdx,rsi,rdi,rbp,rsp,r8,r9,r10,r11,r12,r13,r14,r15
 
-; Inizializza tutti i flag a 0 (nessun reset avvenuto / tutti da azzerare)
 irp r, eax,ebx,ecx,edx,esi,edi,ebp,esp,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d {
     _z_#r = 0
 }
 
-; Segna un registro come "sporco/usato" dopo il reset
-macro dirty r32 {
-    _z_#r32 = 0
+macro _dirty reg {
+    if reg in <rax,eax,ax,al,ah>
+        _z_eax = 0
+    else if reg in <rbx,ebx,bx,bl,bh>
+        _z_ebx = 0
+    else if reg in <rcx,ecx,cx,cl,ch>
+        _z_ecx = 0
+    else if reg in <rdx,edx,dx,dl,dh>
+        _z_edx = 0
+    else if reg in <rsi,esi,si,sil>
+        _z_esi = 0
+    else if reg in <rdi,edi,di,dil>
+        _z_edi = 0
+    else if reg in <rbp,ebp,bp,bpl>
+        _z_ebp = 0
+    else if reg in <rsp,esp,sp,spl>
+        _z_esp = 0
+    else if reg in <r8,r8d,r8w,r8b>
+        _z_r8d = 0
+    else if reg in <r9,r9d,r9w,r9b>
+        _z_r9d = 0
+    else if reg in <r10,r10d,r10w,r10b>
+        _z_r10d = 0
+    else if reg in <r11,r11d,r11w,r11b>
+        _z_r11d = 0
+    else if reg in <r12,r12d,r12w,r12b>
+        _z_r12d = 0
+    else if reg in <r13,r13d,r13w,r13b>
+        _z_r13d = 0
+    else if reg in <r14,r14d,r14w,r14b>
+        _z_r14d = 0
+    else if reg in <r15,r15d,r15w,r15b>
+        _z_r15d = 0
+    end if
 }
 
-; Resetta tutti i flag (da chiamare sui salti/label)
 macro zreset {
     irp r, eax,ebx,ecx,edx,esi,edi,ebp,esp,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d \{
         _z_#r = 0
     \}
 }
 
-; Azzera il registro SOLO se non era già stato azzerato o se è stato usato dopo
 macro xors r32 {
     if _z_#r32 = 0
         xor r32, r32
@@ -25,21 +53,34 @@ macro xors r32 {
     end if
 }
 
-; pp segna anche il registro di destinazione come usato (dirty)
 macro pp v, r {
     push v
     pop r
-    if r eq rax
-        dirty eax
-    else if r eq rdi
-        dirty edi
-    else if r eq rsi
-        dirty esi
-    else if r eq rdx
-        dirty edx
-    else if r eq rcx
-        dirty ecx
-    else if r eq rbx
-        dirty ebx
-    end if
+}
+
+irp op, mov, pop, lea, add, sub, xor, or, and, inc, dec {
+    macro op dst, [src] \{
+        common
+            _dirty dst
+            if src eq
+                op dst
+            else
+                op dst, src
+            end if
+    \}
+}
+
+macro syscall {
+    _z_eax  = 0
+    _z_ecx  = 0
+    _z_r11d = 0
+    syscall
+}
+
+irp jmp_op, jmp, je, jne, jz, jnz, jg, jl, jge, jle, ja, jb, jae, jbe, call, ret {
+    macro jmp_op [p] \{
+        common
+            zreset
+            jmp_op p
+    \}
 }
