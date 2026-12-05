@@ -1,6 +1,6 @@
 macro close fd {
     if fd eq 0
-        xor edi, edi
+        xors edi
     else if fd eqtype 0 & fd >= -128 & fd <= 127
         pp fd, rdi
     else if fd in <rregs>
