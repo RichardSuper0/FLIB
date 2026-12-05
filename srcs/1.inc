@@ -1,16 +1,19 @@
-macro print fd, b, l, [more] {
+macro print fd, m, l, [more] {
     common
         if more eq
-            pp 1, rax
-            if fd eq 1 | fd eq 2
+            if fd eq 0
+                xor edi, edi
+            else if fd eqtype 0 & fd >= -128 & fd <= 127
                 pp fd, rdi
+            else if fd in <rregs>
+                mov rdi, fd
             else
                 mov edi, fd
             end if
-            if b in <rregs>
-                mov rsi, b
+            if m in <rregs>
+                mov rsi, m
             else
-                mov esi, b
+                mov esi, m
             end if
             if l eq 0
                 xor edx, edx
@@ -21,8 +24,10 @@ macro print fd, b, l, [more] {
             else
                 mov edx, l
             end if
+            pp 1, rax
             syscall
         else
-            printv fd, b, l, more
+            printv fd, m, l, more
         end if
 }
+
