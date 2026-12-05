@@ -2,7 +2,7 @@ macro print fd, m, l, [more] {
     common
         if more eq
             if fd eq 0
-                xor edi, edi
+                xors edi
             else if fd eqtype 0 & fd >= -128 & fd <= 127
                 pp fd, rdi
             else if fd in <rregs>
@@ -16,7 +16,7 @@ macro print fd, m, l, [more] {
                 mov esi, m
             end if
             if l eq 0
-                xor edx, edx
+                xors edx
             else if l eqtype 0 & l >= -128 & l <= 127
                 pp l, rdx
             else if l in <rregs>
@@ -30,4 +30,3 @@ macro print fd, m, l, [more] {
             printv fd, m, l, more
         end if
 }
-
