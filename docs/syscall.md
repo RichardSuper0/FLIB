@@ -1,4 +1,3 @@
-
 # Syscalls
 
 The syscall macros in **FLIB** are designed to be as lightweight and fast as possible. While I cannot guarantee 100% theoretical perfection in every edge case, they are heavily optimized at the instruction level, and I have put my best effort into them as an individual contributor.
