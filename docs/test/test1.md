@@ -1,3 +1,17 @@
+# FLIB Register Optimization Test
+
+**This test evaluates FLIB's register optimization mechanism.**
+
+**Test environment:** Termux, FASM 1.73.35, and QEMU x86-64.
+
+What the test demonstrates
+
+- The first "print" initializes the required registers.
+- The second consecutive "print" reuses register values instead of unnecessarily loading them again.
+- After "xor edx, edx" modifies "RDX", the third "print" reloads the required value into that register.
+- The program executes successfully under QEMU and produces the expected output.
+
+**Test :**
 ```
 Welcome to Termux
 
@@ -134,3 +148,10 @@ Register Optimization Test
 Register Optimization Test
 ~/FLIB $
 ```
+# Result
+
+The disassembly provides concrete evidence that FLIB's register tracker can eliminate redundant register initialization in this test case while correctly accounting for an explicit register modification.
+
+This demonstrates that FLIB's register optimization is functional in the tested scenario, providing practical evidence against claims that the optimization is merely theoretical or non-functional.
+
+The test does not prove that every optimization case is correct, but it provides a reproducible example that can be independently inspected and verified.
